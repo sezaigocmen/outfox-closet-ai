@@ -1,0 +1,77 @@
+@import 'tailwindcss' source('./');
+@import '@fontsource-variable/inter/index.css';
+@import './shell/shell.css';
+
+/* ───────── Outfox Closet AI · G: Grafit (DESIGN.md) ───────── */
+:root {
+  --app-bg: radial-gradient(400px 300px at 78% 0%, #2c4568 0%, rgba(44, 69, 104, 0) 100%), radial-gradient(380px 250px at 22% 100%, #1f3655 0%, rgba(31, 54, 85, 0) 100%), linear-gradient(180deg, #1b1e25 0%, #0a0b0e 60%, #0c0f16 100%);
+  --status-fg: #fff;
+}
+@theme {
+  --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --color-ink: #17171a;
+  --color-soft: #c8c8ce;
+  --color-sheet: #e4e7ee;
+  --color-blue: #1e62eb;
+  --color-warn: #ffc24b;
+  --color-red: #ff8a80;
+}
+@layer base {
+  .app-surface button { color: inherit; font: inherit; text-align: inherit; }
+}
+body { background: #0a0b0e; }
+/* Güvenli alanı çerçeveden ya da telefondan alır; :root'ta tanımlanırsa çerçevedeki değeri göremez */
+.app-surface {
+  color: #fff; font-size: 16px;
+  /* Başlığın üstü: kamera adasının hemen altı, Safari'de daha az */
+  --top: max(14px, calc(var(--safe-top) - 1px));
+  --tab-bottom: max(12px, calc(var(--safe-bottom) - 13px));
+  --tab-h: calc(var(--tab-bottom) + 62px);
+  --foot: max(16px, calc(var(--safe-bottom) + 2px));
+}
+.app-surface :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.app-surface label > input:focus-visible, .app-surface form > input:focus-visible { outline: none; }
+input::placeholder { color: #c8c8ce; opacity: 1; }
+
+/* Berrak cam: yalnızca gezinme ve kontroller */
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(2px) saturate(1.15) brightness(1.12);
+  backdrop-filter: blur(2px) saturate(1.15) brightness(1.12);
+  box-shadow: inset 1px 1.5px 0.5px -0.5px rgba(255, 255, 255, 0.95), inset -1px -1.5px 0.5px -0.5px rgba(255, 255, 255, 0.7), inset 0 0 0 0.5px rgba(255, 255, 255, 0.28), inset 4px 5px 7px -5px rgba(190, 220, 255, 0.75), inset -4px -5px 7px -5px rgba(120, 175, 255, 0.65), 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+.blue {
+  background: linear-gradient(180deg, rgba(64, 140, 255, 0.62) 0%, rgba(30, 98, 235, 0.48) 100%);
+  box-shadow: inset 1px 1.5px 0.5px -0.5px rgba(235, 245, 255, 0.95), inset -1px -1.5px 0.5px -0.5px rgba(170, 210, 255, 0.8), inset 0 -8px 12px -8px rgba(140, 200, 255, 0.8), 0 4px 16px rgba(40, 110, 255, 0.35);
+}
+.silver { background: linear-gradient(165deg, #f7f8f9 0%, #d9dbdf 55%, #b9bcc3 100%); }
+.lift { box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.95), 0 18px 40px rgba(0, 0, 0, 0.28); }
+.flat { background: rgba(255, 255, 255, 0.09); }
+.ring3 { box-shadow: 0 0 0 3px #1e62eb, 0 0 0 4.5px #fff; }
+.srow { background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 0.5px rgba(255, 255, 255, 0.1); }
+.sheet {
+  background: linear-gradient(180deg, rgba(40, 53, 77, 0.92) 0%, rgba(27, 36, 54, 0.94) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 -8px 32px rgba(0, 0, 0, 0.35);
+}
+.fade-b { background: linear-gradient(180deg, rgba(10, 12, 17, 0) 0%, rgba(10, 12, 17, 0.78) 45%, rgba(10, 12, 17, 0.94) 100%); }
+.t-title { font-size: 36px; line-height: 42px; font-weight: 700; letter-spacing: -0.8px; }
+.t-big { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.5px; }
+.t-h2 { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.3px; }
+.nosnap { scroll-snap-type: none; }
+
+/* Kolaj: içinde bulunduğu alana oranını koruyarak sığar */
+.coll-wrap { container-type: size; isolation: isolate; display: grid; place-items: center; }
+.coll { position: relative; width: min(100cqw, calc(100cqh * 0.955)); aspect-ratio: 342 / 358; }
+
+.wiggle { animation: wiggle 1.5s ease-in-out 0.5s 1; }
+@keyframes wiggle { 0%, 100% { transform: none } 25% { transform: translateX(16px) rotate(2.4deg) } 65% { transform: translateX(-13px) rotate(-2deg) } }
+.shine { background: linear-gradient(100deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.75) 50%, rgba(255, 255, 255, 0) 70%); animation: shine 1.7s ease-in-out infinite; }
+@keyframes shine { from { transform: translateX(-85%) } to { transform: translateX(85%) } }
+.pulse { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.14); opacity: 0.75 } }
+.dot { animation: dot 1s ease-in-out infinite; }
+@keyframes dot { 50% { opacity: 0.25 } }
+input[type='range'] { accent-color: #fff; }
+@media (prefers-reduced-motion: reduce) { .wiggle, .shine, .pulse, .dot { animation: none } }
