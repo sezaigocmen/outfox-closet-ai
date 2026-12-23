@@ -72,14 +72,12 @@ const urlLang = (): Lang | null => {
   const q = new URLSearchParams(location.search).get('lang')
   return q === 'tr' || q === 'en' ? q : null
 }
-const browserLang = (): Lang => {
-  const q = urlLang()
-  if (q) return q
-  return navigator.language?.toLowerCase().startsWith('tr') ? 'tr' : 'en'
-}
 export const useApp = create<App>()(
-  persist((set) => ({ ...data, lang: browserLang(), offline: false, evening: false, lock: false, planDay: null, selecting: false, job: null, set: (p) => set(p) }), {
+  persist((set) => ({ ...data, lang: urlLang() ?? 'en', offline: false, evening: false, lock: false, planDay: null, selecting: false, job: null, set: (p) => set(p) }), {
     name: KEY,
+    // Sürüm 1: varsayılan dil İngilizce oldu, eski kayıtlar bir kez İngilizceye döner
+    version: 1,
+    migrate: (old) => ({ ...(old as object), lang: 'en' }) as App,
     partialize: ({ offline, evening, lock, planDay, selecting, job, set, ...s }) => s,
     // Bağlantıdaki ?lang= kayıtlı dilden önce gelir
     merge: (saved, now) => ({ ...now, ...(saved as object), ...(urlLang() ? { lang: urlLang()! } : {}) }),

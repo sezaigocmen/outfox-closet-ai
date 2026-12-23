@@ -12,7 +12,7 @@ Live demo of my UX/UI case study, built as a mobile web app (PWA) from the origi
 - **AI Studio:** see an outfit on a model, try before you buy, enhance a photo, make a share image, ask a style question
 - **Plan:** fill a day or the whole week, see the month
 
-On a phone it runs full screen like a native app (Share, then Add to Home Screen). On desktop it shows an iPhone mockup with a QR code. Turkish and English, add `?lang=tr` or `?lang=en` to the link.
+On a phone it runs full screen like a native app (Share, then Add to Home Screen). On desktop it shows an iPhone mockup with a QR code. It opens in English; switch to Turkish in Profile, or add `?lang=tr` to the link.
 
 ## Demo notes
 
