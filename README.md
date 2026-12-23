@@ -11,7 +11,6 @@ Live demo of my UX/UI case study, built as a mobile web app (PWA) from the origi
 - **Closet:** scan a rack, review the items, search, filter, tag, build and save outfits
 - **AI Studio:** see an outfit on a model, try before you buy, enhance a photo, make a share image, ask a style question
 - **Plan:** fill a day or the whole week, see the month
-- **Demo states:** sample closet, planned day, evening reminder, offline, out of credits, first launch
 
 On a phone it runs full screen like a native app (Share, then Add to Home Screen). On desktop it shows an iPhone mockup with a QR code. Turkish and English, add `?lang=tr` or `?lang=en` to the link.
 

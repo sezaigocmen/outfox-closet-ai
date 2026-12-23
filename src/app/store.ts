@@ -290,20 +290,10 @@ export function startPlan(p: 'trial' | 'yearly' | 'monthly' | 'free') {
   set({ plan_: p, credits: p === 'free' ? 5 : 100 })
 }
 
-/* ── Demo durumları ── */
-export type Scenario = 'first' | 'sample' | 'planned' | 'evening' | 'offline' | 'nocredit'
-export function scenario(k: Scenario) {
-  clearTimeout(timer)
-  const base = { offline: false, evening: false, lock: false, planDay: null, selecting: false, job: null, onboarded: true, ai: true }
-  if (k === 'first') return set({ ...data, ...base, onboarded: false })
-  set({ plan_: 'free', shots: [], gift: false })
-  loadSample({ ...base, dayType: 'Günlük' })
-  if (k === 'planned') setPlan(9, { ids: LOOK.rain, name: 'Yağmurlu gün' }, 'Günlük')
-  if (k === 'evening') (wear({ ids: LOOK.rain, name: 'Yağmurlu gün' }), set({ evening: true, lock: true, phase: 'after' }))
-  if (k === 'offline') set({ offline: true })
-  if (k === 'nocredit') set({ credits: 0 })
-}
+/* ── Sıfırlama ── */
+/** Her şeyi siler, açılış ekranına döner */
 export function resetDemo() {
+  clearTimeout(timer)
   localStorage.removeItem(KEY)
-  scenario('first')
+  set({ ...data, offline: false, evening: false, lock: false, planDay: null, selecting: false, job: null, onboarded: false, ai: true })
 }

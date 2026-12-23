@@ -7,10 +7,9 @@ import { useT, type Lang } from './i18n'
 import { Offer } from './Onboarding'
 import { Ask, Confirm, Weather } from './sheets'
 import { download } from './share'
-import { get, scenario, startPlan, useApp, type Scenario } from './store'
+import { get, resetDemo, startPlan, useApp } from './store'
 import { Bar, Circ, Col, cx, Foot, H, Icon, Img, Link, List, Main, P, Page, Radio, SheetHead, Switch2 } from './ui'
 
-export const SCENES: [Scenario, string, string][] = [['sample', 'hang', 'Örnek dolap, 25 parça'], ['planned', 'plan', 'Planlı gün'], ['evening', 'moon', 'Akşam bildirimi'], ['offline', 'off', 'Bağlantı yok'], ['nocredit', 'spark', 'AI hakkı bitti'], ['first', 'user', 'İlk açılış']]
 export const STYLES = ['Modern', 'Vintage', 'Minimal', 'Klasik', 'Sokak', 'Bohem']
 export const GOALS: [string, string, string][] = [['sun', 'Sabah karar veremiyorum', 'Sabah karar vermek'], ['undo', 'Hep aynı şeyleri giyiyorum', 'Farklı giyinmek'], ['photo', 'Almadan denemek istiyorum', 'Almadan denemek'], ['spark', 'Tarzımı arıyorum', 'Tarzımı bulmak']]
 const lines = (s: ReturnType<typeof get>) => s.plan_ === 'free' ? 'Ücretsiz' : s.plan_ === 'trial' ? 'Pro deneme' : s.plan_ === 'yearly' ? 'Pro, yıllık' : 'Pro, aylık'
@@ -38,8 +37,6 @@ export function Profile() {
         ]} />
         <H>{t('Hesap')}</H>
         <List rows={[{ icon: 'cloud', label: t('Yedekleme'), value: t(s.backup ? 'Açık' : 'Kapalı'), onClick: () => nav.push('backup') }, { icon: 'lock', label: t('Verilerim ve gizlilik'), onClick: () => nav.push('mydata') }, { icon: 'help', label: t('Yardım'), onClick: () => nav.push('help') }]} />
-        <H>{t('Demo durumları')}</H>
-        <List rows={SCENES.map(([k, icon, l]) => ({ icon, label: t(l), onClick: () => { nav.home('today'); setTimeout(() => scenario(k), 60) } }))} />
         <p className="mt-6 text-center text-[14px] text-soft">{t('Outfox Closet AI, sürüm 2.0')}</p>
       </div>
     </div>
@@ -114,7 +111,7 @@ export function Notify() {
       <H className="!mt-0">{t('Akşam hatırlatması')}</H>
       <List rows={[{ icon: 'bell', label: t('Yarını planla'), on: s.remind, onClick: () => s.set({ remind: !s.remind }) }, ...(s.remind ? [{ icon: 'clock', label: t('Saat'), value: s.remindAt, onClick: () => nav.openSheet(<One title={t('Saat')} opts={['18.00', '19.00', '20.00', '21.00', '22.00']} value={['18.00', '19.00', '20.00', '21.00', '22.00'].indexOf(s.remindAt)} onPick={(i) => s.set({ remindAt: ['18.00', '19.00', '20.00', '21.00', '22.00'][i] })} />) }] : [])]} />
       <P className="mt-3">{t('Yarının havasını söyler, kombinini seçmeni hatırlatır. Planın hazırsa gelmez.')}</P>
-      {s.remind && <Link className="-ml-3 self-start" onClick={() => s.set({ lock: true })}>{t('Bildirimi önizle')}</Link>}
+      {s.remind && <Link className="-ml-3 self-start" onClick={() => s.set({ lock: true, evening: true })}>{t('Bildirimi önizle')}</Link>}
       <H>{t('AI Studio')}</H>
       <Box><Switch2 icon="spark" a={t('Görselim hazır olunca')} b={t('Uygulamada gezerken haber verir')} on={s.notifyReady} onClick={() => s.set({ notifyReady: !s.notifyReady })} /></Box>
       <P className="mt-3">{t('Reklam ve kampanya bildirimi göndermeyiz.')}</P>
@@ -171,7 +168,7 @@ export function MyData() {
         { icon: 'photo', label: t('AI Studio görsellerini sil'), onClick: () => ask('AI Studio görselleri silinsin mi?', t('{n} görsel silinir. Geri alınamaz.', { n: s.shots.length }), 'Sil', () => { s.set({ shots: [] }); toast(t('Silindi')) }) },
         { icon: 'lock', label: t('Gizlilik politikası'), onClick: () => openInfo(nav, 'Gizlilik politikası') },
       ]} />
-      <button type="button" onClick={() => ask('Her şey silinsin mi?', t('{a} parça, {b} kombin, planın, modelin ve görsellerin kalıcı olarak silinir. Geri alınamaz.', { a: s.closet.length, b: s.outfits.length }), 'Kalıcı olarak sil', () => scenario('first'), t('Pro aboneliğin varsa App Store ayarlarından ayrıca iptal etmelisin.'))} className={cx('flat pressable mt-4 flex h-14 shrink-0 items-center gap-[14px] rounded-[28px] px-4 text-[16px] font-semibold !text-red')}><Icon n="trash" />{t('Hesabımı ve verilerimi sil')}</button>
+      <button type="button" onClick={() => ask('Her şey silinsin mi?', t('{a} parça, {b} kombin, planın, modelin ve görsellerin kalıcı olarak silinir. Geri alınamaz.', { a: s.closet.length, b: s.outfits.length }), 'Kalıcı olarak sil', () => resetDemo(), t('Pro aboneliğin varsa App Store ayarlarından ayrıca iptal etmelisin.'))} className={cx('flat pressable mt-4 flex h-14 shrink-0 items-center gap-[14px] rounded-[28px] px-4 text-[16px] font-semibold !text-red')}><Icon n="trash" />{t('Hesabımı ve verilerimi sil')}</button>
     </Page>
   )
 }
